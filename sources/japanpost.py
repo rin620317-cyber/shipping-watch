@@ -20,10 +20,13 @@ FedEx/DHL/UPS の停止状況（data/carriers.json）も統合する。
 """
 import json
 import re
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
 from bs4 import BeautifulSoup
+
+JST = timezone(timedelta(hours=9))
 
 BASE = Path(__file__).resolve().parent.parent
 DATA = BASE / "data"
@@ -136,10 +139,10 @@ def merge_carriers(countries):
             e["carriers"][name] = "制限"
 
 
-def _assemble(countries, updated, note):
+def _assemble(countries, updated, note, generated_at=""):
     return {
         "meta": {"source": "日本郵便 国・地域別の差出可否", "source_url": URL,
-                 "updated": updated, "note": note},
+                 "updated": updated, "generated_at": generated_at, "note": note},
         "legend": {"possible": {"label": "発送可能", "color": [45, 212, 191]},
                    "delay": {"label": "遅延・条件付", "color": [245, 158, 11]},
                    "stopped": {"label": "引受停止", "color": [239, 68, 68]}},
@@ -149,6 +152,7 @@ def _assemble(countries, updated, note):
 
 
 def build():
+    gen = datetime.now(JST).strftime("%Y-%m-%d %H:%M")  # データ取得日時(JST)
     try:
         countries, updated = fetch_live()
         if len(countries) < 10:
@@ -158,7 +162,7 @@ def build():
                 "現在)＋FedEx/DHL/UPS停止情報を統合。分類=通常/小包どちらかで航空が使えれば発送可、"
                 "両方×なら停止、△は遅延。eBay配送とEMSの品目別可否は別途要確認。個別判断前に原典で再確認を推奨。")
         (DATA / "status.json").write_text(
-            json.dumps(_assemble(countries, updated, note), ensure_ascii=False, indent=2), encoding="utf-8")
+            json.dumps(_assemble(countries, updated, note, gen), ensure_ascii=False, indent=2), encoding="utf-8")
         st = sum(1 for c in countries.values() if c["status"] == "stopped")
         dl = sum(1 for c in countries.values() if c["status"] == "delay")
         print(f"[live] status.json {len(countries)}国 (stopped={st}, delay={dl}) 更新日={updated}")
@@ -168,7 +172,7 @@ def build():
         c = dict(_FALLBACK)
         merge_carriers(c)
         (DATA / "status.json").write_text(
-            json.dumps(_assemble(c, "2026-06-26", "自動取得失敗のため内蔵スナップショット使用。原典で要確認。"),
+            json.dumps(_assemble(c, "2026-06-26", "自動取得失敗のため内蔵スナップショット使用。原典で要確認。", gen),
                        ensure_ascii=False, indent=2), encoding="utf-8")
         return False
 

@@ -357,7 +357,9 @@ async function boot() {
   $("m-delay").textContent = vals.filter(v=>v.status==="delay").length;
   $("m-possible").textContent = geo.features.length - vals.filter(v=>v.status!=="possible").length;
 
-  $("banner").textContent = "⚠ " + statusData.meta.note + "（更新: " + statusData.meta.updated + "）";
+  const _m = statusData.meta;
+  $("banner").innerHTML = "⚠ " + _m.note +
+    "<br><b>データ取得: " + (_m.generated_at || "—") + " JST</b> ／ 日本郵便ページ記載: " + _m.updated + " 現在";
 
   deckgl = new deck.DeckGL({
     container: "map",
