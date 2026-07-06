@@ -1,0 +1,19 @@
+{
+  "origin": { "name": "日本（東京）", "lng": 139.69, "lat": 35.68 },
+  "routes": [
+    { "to": "USA", "name": "アメリカ（ロサンゼルス）", "lng": -118.24, "lat": 34.05, "status": "possible" },
+    { "to": "USA", "name": "アメリカ（ニューヨーク）", "lng": -74.0, "lat": 40.71, "status": "possible" },
+    { "to": "GBR", "name": "イギリス（ロンドン）", "lng": -0.13, "lat": 51.51, "status": "possible" },
+    { "to": "DEU", "name": "ドイツ（フランクフルト）", "lng": 8.68, "lat": 50.11, "status": "possible" },
+    { "to": "AUS", "name": "オーストラリア（シドニー）", "lng": 151.21, "lat": -33.87, "status": "possible" },
+    { "to": "SGP", "name": "シンガポール", "lng": 103.82, "lat": 1.35, "status": "possible" },
+    { "to": "HKG", "name": "香港", "lng": 114.17, "lat": 22.32, "status": "possible" },
+    { "to": "ARE", "name": "UAE（ドバイ）", "lng": 55.27, "lat": 25.2, "status": "possible" },
+    { "to": "BRA", "name": "ブラジル（サンパウロ）", "lng": -46.63, "lat": -23.55, "status": "delay" },
+    { "to": "MEX", "name": "メキシコシティ", "lng": -99.13, "lat": 19.43, "status": "delay" },
+    { "to": "IND", "name": "インド（ムンバイ）", "lng": 72.88, "lat": 19.08, "status": "delay" },
+    { "to": "PHL", "name": "フィリピン（マニラ）", "lng": 120.98, "lat": 14.6, "status": "delay" },
+    { "to": "ISR", "name": "イスラエル（テルアビブ）", "lng": 34.78, "lat": 32.08, "status": "stopped" },
+    { "to": "RUS", "name": "ロシア（モスクワ）", "lng": 37.62, "lat": 55.75, "status": "stopped" }
+  ]
+}

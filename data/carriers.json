@@ -1,0 +1,9 @@
+{
+  "updated": "2026-07",
+  "note": "各社公式Service Alert及び制裁ベース(2026年4〜6月時点で再確認)。米国禁輸5地域(CUB/IRN/PRK/SYR+クリミア)は3社とも非サービス。ウクライナは一部再開でlimited。時期で変動、出荷前に各社サイトで要確認。",
+  "carriers": {
+    "fedex": { "suspended": ["RUS", "BLR", "CUB", "IRN", "PRK", "SYR"], "limited": ["UKR"] },
+    "dhl": { "suspended": ["RUS", "BLR", "PRK", "SYR", "IRN", "CUB"], "limited": ["UKR"] },
+    "ups": { "suspended": ["RUS", "BLR", "UKR", "CUB", "IRN", "PRK", "SYR"], "limited": [] }
+  }
+}

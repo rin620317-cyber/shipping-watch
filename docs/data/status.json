@@ -1,0 +1,477 @@
+{
+  "meta": {
+    "source": "日本郵便 国・地域別の差出可否",
+    "source_url": "https://www.post.japanpost.jp/service/send/oversea/information/overview.html",
+    "updated": "2026-06-26",
+    "note": "日本郵便 公式『国・地域別の差出可否』を自動取得(2026-06-26現在)＋FedEx/DHL/UPS停止情報を統合。分類=通常/小包どちらかで航空が使えれば発送可、両方×なら停止、△は遅延。eBay配送とEMSの品目別可否は別途要確認。個別判断前に原典で再確認を推奨。"
+  },
+  "legend": {
+    "possible": {
+      "label": "発送可能",
+      "color": [
+        45,
+        212,
+        191
+      ]
+    },
+    "delay": {
+      "label": "遅延・条件付",
+      "color": [
+        245,
+        158,
+        11
+      ]
+    },
+    "stopped": {
+      "label": "引受停止",
+      "color": [
+        239,
+        68,
+        68
+      ]
+    }
+  },
+  "default_status": "possible",
+  "countries": {
+    "YEM": {
+      "status": "stopped",
+      "reason": "小包航空停止・小包船便停止・通常航空停止・通常船便停止",
+      "carriers": {
+        "jp_ems": "停止",
+        "fedex": "要確認",
+        "dhl": "要確認",
+        "ups": "要確認",
+        "ebay": "要確認"
+      }
+    },
+    "IRN": {
+      "status": "stopped",
+      "reason": "小包航空停止・小包船便停止・通常航空停止・通常船便停止",
+      "carriers": {
+        "jp_ems": "停止",
+        "fedex": "停止",
+        "dhl": "停止",
+        "ups": "停止",
+        "ebay": "要確認"
+      }
+    },
+    "SWZ": {
+      "status": "stopped",
+      "reason": "小包航空停止・小包船便停止・通常航空停止・通常船便停止",
+      "carriers": {
+        "jp_ems": "停止",
+        "fedex": "要確認",
+        "dhl": "要確認",
+        "ups": "要確認",
+        "ebay": "要確認"
+      }
+    },
+    "CPV": {
+      "status": "stopped",
+      "reason": "小包航空停止・小包船便停止・通常航空停止・通常船便停止",
+      "carriers": {
+        "jp_ems": "停止",
+        "fedex": "要確認",
+        "dhl": "要確認",
+        "ups": "要確認",
+        "ebay": "要確認"
+      }
+    },
+    "GUY": {
+      "status": "stopped",
+      "reason": "小包航空停止・小包船便停止・通常航空停止・通常船便停止",
+      "carriers": {
+        "jp_ems": "停止",
+        "fedex": "要確認",
+        "dhl": "要確認",
+        "ups": "要確認",
+        "ebay": "要確認"
+      }
+    },
+    "CMR": {
+      "status": "stopped",
+      "reason": "小包航空停止・通常航空停止",
+      "carriers": {
+        "jp_ems": "停止",
+        "fedex": "要確認",
+        "dhl": "要確認",
+        "ups": "要確認",
+        "ebay": "要確認"
+      }
+    },
+    "GMB": {
+      "status": "stopped",
+      "reason": "小包航空停止・小包船便停止・通常航空停止・通常船便停止",
+      "carriers": {
+        "jp_ems": "停止",
+        "fedex": "要確認",
+        "dhl": "要確認",
+        "ups": "要確認",
+        "ebay": "要確認"
+      }
+    },
+    "PRK": {
+      "status": "stopped",
+      "reason": "小包航空停止・小包船便停止・通常航空停止・通常船便停止",
+      "carriers": {
+        "jp_ems": "停止",
+        "fedex": "停止",
+        "dhl": "停止",
+        "ups": "停止",
+        "ebay": "要確認"
+      }
+    },
+    "CUB": {
+      "status": "stopped",
+      "reason": "小包航空停止・小包船便停止・通常航空停止・通常船便停止",
+      "carriers": {
+        "jp_ems": "停止",
+        "fedex": "停止",
+        "dhl": "停止",
+        "ups": "停止",
+        "ebay": "要確認"
+      }
+    },
+    "COM": {
+      "status": "stopped",
+      "reason": "小包航空停止・通常航空停止",
+      "carriers": {
+        "jp_ems": "停止",
+        "fedex": "要確認",
+        "dhl": "要確認",
+        "ups": "要確認",
+        "ebay": "要確認"
+      }
+    },
+    "COG": {
+      "status": "stopped",
+      "reason": "小包航空停止・通常航空停止",
+      "carriers": {
+        "jp_ems": "停止",
+        "fedex": "要確認",
+        "dhl": "要確認",
+        "ups": "要確認",
+        "ebay": "要確認"
+      }
+    },
+    "ZMB": {
+      "status": "stopped",
+      "reason": "小包航空停止・小包船便停止・通常航空停止・通常船便停止",
+      "carriers": {
+        "jp_ems": "停止",
+        "fedex": "要確認",
+        "dhl": "要確認",
+        "ups": "要確認",
+        "ebay": "要確認"
+      }
+    },
+    "SYR": {
+      "status": "stopped",
+      "reason": "小包航空停止・小包船便停止・通常航空停止・通常船便停止",
+      "carriers": {
+        "jp_ems": "停止",
+        "fedex": "停止",
+        "dhl": "停止",
+        "ups": "停止",
+        "ebay": "要確認"
+      }
+    },
+    "ZWE": {
+      "status": "stopped",
+      "reason": "小包航空停止・小包船便停止・通常航空停止・通常船便停止",
+      "carriers": {
+        "jp_ems": "停止",
+        "fedex": "要確認",
+        "dhl": "要確認",
+        "ups": "要確認",
+        "ebay": "要確認"
+      }
+    },
+    "SDN": {
+      "status": "stopped",
+      "reason": "小包航空停止・小包船便停止・通常航空停止・通常船便停止",
+      "carriers": {
+        "jp_ems": "停止",
+        "fedex": "要確認",
+        "dhl": "要確認",
+        "ups": "要確認",
+        "ebay": "要確認"
+      }
+    },
+    "SOM": {
+      "status": "stopped",
+      "reason": "小包航空停止・小包船便停止・通常航空停止・通常船便停止",
+      "carriers": {
+        "jp_ems": "停止",
+        "fedex": "要確認",
+        "dhl": "要確認",
+        "ups": "要確認",
+        "ebay": "要確認"
+      }
+    },
+    "CAF": {
+      "status": "stopped",
+      "reason": "小包航空停止・通常航空停止",
+      "carriers": {
+        "jp_ems": "停止",
+        "fedex": "要確認",
+        "dhl": "要確認",
+        "ups": "要確認",
+        "ebay": "要確認"
+      }
+    },
+    "TKM": {
+      "status": "stopped",
+      "reason": "小包SAL停止・小包航空停止・小包船便停止・通常SAL停止・通常航空停止・通常船便停止",
+      "carriers": {
+        "jp_ems": "停止",
+        "fedex": "要確認",
+        "dhl": "要確認",
+        "ups": "要確認",
+        "ebay": "要確認"
+      }
+    },
+    "NAM": {
+      "status": "stopped",
+      "reason": "小包航空停止・小包船便停止・通常航空停止・通常船便停止",
+      "carriers": {
+        "jp_ems": "停止",
+        "fedex": "要確認",
+        "dhl": "要確認",
+        "ups": "要確認",
+        "ebay": "要確認"
+      }
+    },
+    "NER": {
+      "status": "stopped",
+      "reason": "小包航空停止・小包船便停止・通常航空停止・通常船便停止",
+      "carriers": {
+        "jp_ems": "停止",
+        "fedex": "要確認",
+        "dhl": "要確認",
+        "ups": "要確認",
+        "ebay": "要確認"
+      }
+    },
+    "BMU": {
+      "status": "stopped",
+      "reason": "小包航空停止・小包船便停止・通常航空停止・通常船便停止",
+      "carriers": {
+        "jp_ems": "停止",
+        "fedex": "要確認",
+        "dhl": "要確認",
+        "ups": "要確認",
+        "ebay": "要確認"
+      }
+    },
+    "HTI": {
+      "status": "stopped",
+      "reason": "小包航空停止・小包船便停止・通常航空停止・通常船便停止",
+      "carriers": {
+        "jp_ems": "停止",
+        "fedex": "要確認",
+        "dhl": "要確認",
+        "ups": "要確認",
+        "ebay": "要確認"
+      }
+    },
+    "TLS": {
+      "status": "stopped",
+      "reason": "小包航空停止・小包船便停止・通常航空停止・通常船便停止",
+      "carriers": {
+        "jp_ems": "停止",
+        "fedex": "要確認",
+        "dhl": "要確認",
+        "ups": "要確認",
+        "ebay": "要確認"
+      }
+    },
+    "FJI": {
+      "status": "stopped",
+      "reason": "小包航空停止・通常航空停止",
+      "carriers": {
+        "jp_ems": "停止",
+        "fedex": "要確認",
+        "dhl": "要確認",
+        "ups": "要確認",
+        "ebay": "要確認"
+      }
+    },
+    "BFA": {
+      "status": "stopped",
+      "reason": "小包航空停止・通常航空停止",
+      "carriers": {
+        "jp_ems": "停止",
+        "fedex": "要確認",
+        "dhl": "要確認",
+        "ups": "要確認",
+        "ebay": "要確認"
+      }
+    },
+    "BDI": {
+      "status": "stopped",
+      "reason": "小包航空停止・小包船便停止・通常航空停止・通常船便停止",
+      "carriers": {
+        "jp_ems": "停止",
+        "fedex": "要確認",
+        "dhl": "要確認",
+        "ups": "要確認",
+        "ebay": "要確認"
+      }
+    },
+    "VEN": {
+      "status": "stopped",
+      "reason": "小包航空停止・小包船便停止・通常航空停止・通常船便停止",
+      "carriers": {
+        "jp_ems": "停止",
+        "fedex": "要確認",
+        "dhl": "要確認",
+        "ups": "要確認",
+        "ebay": "要確認"
+      }
+    },
+    "BWA": {
+      "status": "stopped",
+      "reason": "小包航空停止・小包船便停止・通常航空停止・通常船便停止",
+      "carriers": {
+        "jp_ems": "停止",
+        "fedex": "要確認",
+        "dhl": "要確認",
+        "ups": "要確認",
+        "ebay": "要確認"
+      }
+    },
+    "BOL": {
+      "status": "stopped",
+      "reason": "小包航空停止・小包船便停止・通常航空停止・通常船便停止",
+      "carriers": {
+        "jp_ems": "停止",
+        "fedex": "要確認",
+        "dhl": "要確認",
+        "ups": "要確認",
+        "ebay": "要確認"
+      }
+    },
+    "MLI": {
+      "status": "stopped",
+      "reason": "小包航空停止・通常航空停止",
+      "carriers": {
+        "jp_ems": "停止",
+        "fedex": "要確認",
+        "dhl": "要確認",
+        "ups": "要確認",
+        "ebay": "要確認"
+      }
+    },
+    "SSD": {
+      "status": "stopped",
+      "reason": "小包航空停止・小包船便停止・通常航空停止・通常船便停止",
+      "carriers": {
+        "jp_ems": "停止",
+        "fedex": "要確認",
+        "dhl": "要確認",
+        "ups": "要確認",
+        "ebay": "要確認"
+      }
+    },
+    "MDA": {
+      "status": "stopped",
+      "reason": "小包SAL停止・小包航空停止・通常SAL停止・通常航空停止",
+      "carriers": {
+        "jp_ems": "停止",
+        "fedex": "要確認",
+        "dhl": "要確認",
+        "ups": "要確認",
+        "ebay": "要確認"
+      }
+    },
+    "LBY": {
+      "status": "stopped",
+      "reason": "小包航空停止・小包船便停止・通常航空停止・通常船便停止",
+      "carriers": {
+        "jp_ems": "停止",
+        "fedex": "要確認",
+        "dhl": "要確認",
+        "ups": "要確認",
+        "ebay": "要確認"
+      }
+    },
+    "RWA": {
+      "status": "stopped",
+      "reason": "小包航空停止・小包船便停止・通常航空停止・通常船便停止",
+      "carriers": {
+        "jp_ems": "停止",
+        "fedex": "要確認",
+        "dhl": "要確認",
+        "ups": "要確認",
+        "ebay": "要確認"
+      }
+    },
+    "LSO": {
+      "status": "stopped",
+      "reason": "小包航空停止・小包船便停止・通常航空停止・通常船便停止",
+      "carriers": {
+        "jp_ems": "停止",
+        "fedex": "要確認",
+        "dhl": "要確認",
+        "ups": "要確認",
+        "ebay": "要確認"
+      }
+    },
+    "RUS": {
+      "status": "stopped",
+      "reason": "小包SAL停止・小包航空停止・小包船便停止・通常SAL停止・通常航空停止・通常船便停止",
+      "carriers": {
+        "jp_ems": "停止",
+        "fedex": "停止",
+        "dhl": "停止",
+        "ups": "停止",
+        "ebay": "要確認"
+      }
+    },
+    "PRI": {
+      "status": "delay",
+      "reason": "小包SAL停止・小包航空一部・小包船便一部・通常SAL停止・通常航空一部・通常船便一部",
+      "carriers": {
+        "jp_ems": "一部・条件付",
+        "fedex": "要確認",
+        "dhl": "要確認",
+        "ups": "要確認",
+        "ebay": "要確認"
+      }
+    },
+    "USA": {
+      "status": "delay",
+      "reason": "小包SAL停止・小包航空一部・小包船便一部・通常SAL停止・通常航空一部・通常船便一部",
+      "carriers": {
+        "jp_ems": "一部・条件付",
+        "fedex": "要確認",
+        "dhl": "要確認",
+        "ups": "要確認",
+        "ebay": "要確認"
+      }
+    },
+    "BLR": {
+      "status": "delay",
+      "reason": "クーリエ(FedEx/DHL/UPS)停止",
+      "carriers": {
+        "jp_ems": "可（要確認）",
+        "fedex": "停止",
+        "dhl": "停止",
+        "ups": "停止",
+        "ebay": "要確認"
+      }
+    },
+    "UKR": {
+      "status": "delay",
+      "reason": "クーリエ 制限",
+      "carriers": {
+        "jp_ems": "可（要確認）",
+        "fedex": "制限",
+        "dhl": "制限",
+        "ups": "停止",
+        "ebay": "要確認"
+      }
+    }
+  }
+}

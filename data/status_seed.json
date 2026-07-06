@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "source": "サンプルデータ（手動）",
+    "updated": "2026-07-05",
+    "note": "日本郵便『国際郵便 引受停止国・地域』の自動取得はまだ未接続です。値は仮のサンプルで、実データではありません。"
+  },
+  "legend": {
+    "possible": { "label": "発送可能", "color": [45, 212, 191] },
+    "delay":    { "label": "遅延・条件付", "color": [245, 158, 11] },
+    "stopped":  { "label": "引受停止", "color": [239, 68, 68] }
+  },
+  "default_status": "possible",
+  "countries": {
+    "RUS": { "status": "stopped", "reason": "紛争・制裁", "carriers": { "jp_ems": "停止", "fedex": "停止", "dhl": "停止", "ups": "停止", "ebay": "不可" } },
+    "BLR": { "status": "stopped", "reason": "制裁", "carriers": { "jp_ems": "停止", "fedex": "停止", "dhl": "停止", "ups": "停止", "ebay": "不可" } },
+    "UKR": { "status": "stopped", "reason": "紛争", "carriers": { "jp_ems": "停止", "fedex": "停止", "dhl": "一部", "ups": "停止", "ebay": "不可" } },
+    "SYR": { "status": "stopped", "reason": "紛争・制裁", "carriers": { "jp_ems": "停止", "fedex": "停止", "dhl": "停止", "ups": "停止", "ebay": "不可" } },
+    "YEM": { "status": "stopped", "reason": "紛争", "carriers": { "jp_ems": "停止", "fedex": "停止", "dhl": "停止", "ups": "停止", "ebay": "不可" } },
+    "SDN": { "status": "stopped", "reason": "紛争", "carriers": { "jp_ems": "停止", "fedex": "停止", "dhl": "停止", "ups": "停止", "ebay": "不可" } },
+    "MMR": { "status": "stopped", "reason": "政情不安", "carriers": { "jp_ems": "停止", "fedex": "遅延", "dhl": "遅延", "ups": "停止", "ebay": "条件付" } },
+    "ISR": { "status": "stopped", "reason": "情勢悪化", "carriers": { "jp_ems": "一時停止", "fedex": "遅延", "dhl": "遅延", "ups": "遅延", "ebay": "条件付" } },
+    "IRN": { "status": "stopped", "reason": "制裁", "carriers": { "jp_ems": "停止", "fedex": "停止", "dhl": "停止", "ups": "停止", "ebay": "不可" } },
+    "AFG": { "status": "stopped", "reason": "政情不安", "carriers": { "jp_ems": "停止", "fedex": "停止", "dhl": "停止", "ups": "停止", "ebay": "不可" } },
+    "MEX": { "status": "delay", "reason": "通関混雑", "carriers": { "jp_ems": "遅延", "fedex": "可能", "dhl": "可能", "ups": "可能", "ebay": "可能" } },
+    "PHL": { "status": "delay", "reason": "台風・自然災害", "carriers": { "jp_ems": "一部遅延", "fedex": "遅延", "dhl": "可能", "ups": "可能", "ebay": "可能" } },
+    "IND": { "status": "delay", "reason": "通関厳格化", "carriers": { "jp_ems": "遅延", "fedex": "可能", "dhl": "可能", "ups": "可能", "ebay": "可能" } },
+    "BRA": { "status": "delay", "reason": "通関・関税", "carriers": { "jp_ems": "遅延", "fedex": "遅延", "dhl": "可能", "ups": "可能", "ebay": "条件付" } },
+    "NGA": { "status": "delay", "reason": "物流不安定", "carriers": { "jp_ems": "遅延", "fedex": "遅延", "dhl": "可能", "ups": "遅延", "ebay": "条件付" } },
+    "USA": { "status": "possible", "reason": "", "carriers": { "jp_ems": "可能", "fedex": "可能", "dhl": "可能", "ups": "可能", "ebay": "可能" } },
+    "GBR": { "status": "possible", "reason": "", "carriers": { "jp_ems": "可能", "fedex": "可能", "dhl": "可能", "ups": "可能", "ebay": "可能" } },
+    "DEU": { "status": "possible", "reason": "", "carriers": { "jp_ems": "可能", "fedex": "可能", "dhl": "可能", "ups": "可能", "ebay": "可能" } },
+    "AUS": { "status": "possible", "reason": "", "carriers": { "jp_ems": "可能", "fedex": "可能", "dhl": "可能", "ups": "可能", "ebay": "可能" } },
+    "SGP": { "status": "possible", "reason": "", "carriers": { "jp_ems": "可能", "fedex": "可能", "dhl": "可能", "ups": "可能", "ebay": "可能" } }
+  }
+}

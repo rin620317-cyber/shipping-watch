@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>世界発送可否マップ — shipping watch</title>
+<link rel="manifest" href="static/manifest.webmanifest">
+<meta name="theme-color" content="#0a0f1e">
+<link rel="icon" type="image/png" href="static/favicon-64.png">
+<link rel="apple-touch-icon" href="static/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="発送マップ">
+<script src="https://unpkg.com/deck.gl@9/dist.min.js"></script>
+<style>
+  :root { --bg:#0a0f1e; --panel:rgba(17,24,39,0.88); --line:rgba(148,163,184,0.25); --text:#e2e8f0; --muted:#94a3b8; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--text);
+    font-family:"Segoe UI","Hiragino Kaku Gothic ProN","Meiryo",sans-serif; overflow:hidden; }
+  #map { position:absolute; inset:0; background:var(--bg); touch-action:none; }
+  #map canvas { outline:none; }
+
+  .ui { position:absolute; z-index:10; }
+  #topbar { top:16px; left:16px; display:flex; flex-direction:column; gap:8px; width:320px; }
+  .brand { font-size:13px; letter-spacing:.04em; color:var(--muted); }
+  .brand b { color:var(--text); font-weight:600; }
+  #searchwrap { position:relative; }
+  #search { width:100%; height:40px; padding:0 38px 0 14px; border-radius:10px;
+    border:1px solid rgba(148,163,184,.35); background:#0f1728; color:#f1f5f9; font-size:15px; }
+  #search::placeholder { color:#94a3b8; }
+  #search:focus { outline:none; border-color:#38bdf8; box-shadow:0 0 0 3px rgba(56,189,248,.15); }
+  #searchbtn { position:absolute; right:6px; top:6px; width:28px; height:28px; border:0; border-radius:8px;
+    background:transparent; color:#94a3b8; cursor:pointer; font-size:16px; }
+  #searchbtn:hover { color:#38bdf8; }
+  #suggest { position:absolute; top:44px; left:0; right:0; z-index:20; display:none;
+    background:#0f1728; border:1px solid rgba(148,163,184,.3); border-radius:10px;
+    max-height:300px; overflow-y:auto; box-shadow:0 10px 28px rgba(0,0,0,.55); }
+  #suggest.show { display:block; }
+  .sg { display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:9px 14px; cursor:pointer; font-size:14px; color:#e8eef7; }
+  .sg + .sg { border-top:1px solid rgba(148,163,184,.13); }
+  .sg:hover, .sg.active { background:rgba(56,189,248,.16); }
+  .sg .en { color:#8fa3bd; font-size:12px; margin-left:7px; }
+
+  #metrics { top:16px; right:16px; display:flex; gap:8px; }
+  .metric { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px 12px; min-width:76px; text-align:center; }
+  .metric .n { font-size:20px; font-weight:600; line-height:1.1; }
+  .metric .l { font-size:11px; color:var(--muted); margin-top:2px; }
+  .metric.stopped .n { color:#f87171; }
+  .metric.delay .n { color:#fbbf24; }
+  .metric.possible .n { color:#2dd4bf; }
+
+  #legend { bottom:16px; left:16px; background:var(--panel); border:1px solid var(--line);
+    border-radius:10px; padding:10px 12px; font-size:12px; }
+  #legend .row { display:flex; align-items:center; gap:8px; margin:4px 0; color:var(--muted); }
+  #legend .dot { width:10px; height:10px; border-radius:3px; }
+
+  #banner { bottom:16px; left:50%; transform:translateX(-50%); background:rgba(120,53,15,.85);
+    border:1px solid rgba(251,191,36,.4); color:#fde68a; font-size:12px; padding:6px 14px; border-radius:8px; }
+
+  #detail { top:64px; left:16px; width:320px; background:var(--panel); border:1px solid var(--line);
+    border-radius:12px; padding:14px 16px; display:none; }
+  #detail.show { display:block; }
+  #detail h2 { margin:0 0 2px; font-size:18px; }
+  #detail .sub { font-size:12px; color:var(--muted); margin-bottom:10px; }
+  #detail .badge { display:inline-block; font-size:12px; padding:3px 10px; border-radius:8px; margin-bottom:10px; }
+  #detail table { width:100%; border-collapse:collapse; font-size:13px; }
+  #detail td { padding:5px 0; border-top:1px solid var(--line); }
+  #detail td.k { color:var(--muted); }
+  #detail td.v { text-align:right; }
+  #detail .close { float:right; cursor:pointer; color:var(--muted); font-size:16px; }
+  #d-tariff { margin-top:2px; }
+  #d-tariff .tsec { margin-top:12px; border-top:1px solid var(--line); padding-top:10px; }
+  #d-tariff .tsec-h { font-size:12px; color:#93c5fd; margin-bottom:4px; }
+  #d-tariff .tnote { font-size:11px; color:var(--muted); margin-top:7px; line-height:1.55; }
+  #detail { max-height:calc(100vh - 96px); overflow-y:auto; }
+  .deck-tooltip { font-size:13px !important; background:rgba(2,6,23,.92) !important; border:1px solid var(--line) !important;
+    border-radius:8px !important; padding:8px 10px !important; color:#e2e8f0 !important; }
+
+  /* スマホ・狭い画面向け */
+  @media (max-width: 640px) {
+    #topbar { top:8px; left:10px; right:10px; width:auto; gap:6px; }
+    .brand { font-size:12px; }
+    #search { height:44px; font-size:16px; }               /* iOSで自動ズームしない16px */
+    /* 件数は検索の下に横1列で固定（下部で重ならない） */
+    #metrics { top:78px; bottom:auto; left:10px; right:10px; justify-content:center; gap:6px; z-index:9; }
+    .metric { min-width:0; flex:1; padding:5px 4px; }
+    .metric .n { font-size:17px; }
+    .metric .l { font-size:10px; }
+    #legend { display:none; }                              /* 色は直感的なので省略して整理 */
+    /* 注意バーは最下部の細い帯に */
+    #banner { bottom:0; left:0; right:0; top:auto; transform:none; width:100%;
+      border-radius:0; text-align:center; font-size:10px; line-height:1.45; padding:6px 10px; z-index:6; }
+    /* 詳細は下から出る不透明シート。他UIと重ならずスクロール可 */
+    #detail { top:auto; bottom:0; left:0; right:0; width:auto; max-height:72vh;
+      border-radius:16px 16px 0 0; border:0; border-top:1px solid var(--line);
+      background:#0f1728; overflow-y:auto; z-index:40; padding:16px 16px 28px; }
+    #detail h2 { font-size:20px; }
+    #detail .close { font-size:24px; padding:2px 6px; margin:-4px -4px 0 0; }
+    #d-table td, #d-tariff .tsec-h, #d-tariff .tnote { font-size:13px; }
+  }
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<div class="ui" id="topbar">
+  <div class="brand"><b>世界発送可否マップ</b> · shipping watch</div>
+  <div id="searchwrap">
+    <input id="search" placeholder="国名で検索（例: ドイツ / Germany）" autocomplete="off">
+    <button id="searchbtn" title="検索" aria-label="検索">&#128269;</button>
+    <div id="suggest"></div>
+  </div>
+</div>
+
+<div class="ui" id="metrics">
+  <div class="metric stopped"><div class="n" id="m-stopped">0</div><div class="l">引受停止</div></div>
+  <div class="metric delay"><div class="n" id="m-delay">0</div><div class="l">遅延</div></div>
+  <div class="metric possible"><div class="n" id="m-possible">0</div><div class="l">可能</div></div>
+</div>
+
+<div class="ui" id="legend">
+  <div class="row"><span class="dot" style="background:#2dd4bf"></span>発送可能</div>
+  <div class="row"><span class="dot" style="background:#f59e0b"></span>遅延・条件付</div>
+  <div class="row"><span class="dot" style="background:#ef4444"></span>引受停止（紛争・災害）</div>
+  <div class="row"><span class="dot" style="background:#38bdf8"></span>日本発の配送ルート</div>
+</div>
+
+<div class="ui" id="detail">
+  <span class="close" id="detail-close">&times;</span>
+  <h2 id="d-name">—</h2>
+  <div class="sub" id="d-iso"></div>
+  <span class="badge" id="d-badge">—</span>
+  <table id="d-table"></table>
+  <div id="d-tariff"></div>
+</div>
+
+<div class="ui" id="banner"></div>
+
+<script>
+const STATUS = { possible:{c:[45,212,191], label:"発送可能"}, delay:{c:[245,158,11], label:"遅延・条件付"}, stopped:{c:[239,68,68], label:"引受停止"} };
+const CARRIER_LABEL = { jp_ems:"日本郵便 EMS/航空", fedex:"FedEx", dhl:"DHL", ups:"UPS", ebay:"eBay標準配送" };
+const ORIGIN_KEY = "JPN";
+
+let deckgl, geo, statusData, routesData, tariffData = null, jaNames = {}, featById = {}, selectedId = null;
+let tripsData = [], animTime = 0;
+const TRIP_LEN = 100, TRAIL = 30, SPEED = 0.55, TRIP_PTS = 64;
+
+const $ = id => document.getElementById(id);
+
+function statusOf(id) {
+  const e = statusData.countries[id];
+  return e ? e.status : statusData.default_status;
+}
+function jname(f) { return jaNames[f.id] || f.properties.name; }
+
+function bbox(f) {
+  let minX=180, minY=90, maxX=-180, maxY=-90;
+  const scan = ring => ring.forEach(([x,y]) => { if(x<minX)minX=x; if(x>maxX)maxX=x; if(y<minY)minY=y; if(y>maxY)maxY=y; });
+  const g = f.geometry;
+  if (g.type === "Polygon") g.coordinates.forEach(scan);
+  else if (g.type === "MultiPolygon") g.coordinates.forEach(p => p.forEach(scan));
+  return [minX, minY, maxX, maxY];
+}
+
+// 大圏（great circle）でA→Bをn分割した経路を返す
+function gcPath(a, b, n) {
+  const toR = d => d * Math.PI / 180, toD = r => r * 180 / Math.PI;
+  const lo1 = toR(a[0]), la1 = toR(a[1]), lo2 = toR(b[0]), la2 = toR(b[1]);
+  const d = 2 * Math.asin(Math.sqrt(Math.sin((la2 - la1) / 2) ** 2 +
+    Math.cos(la1) * Math.cos(la2) * Math.sin((lo2 - lo1) / 2) ** 2));
+  if (!d) return [a, b];
+  const pts = [];
+  let prev = null;
+  for (let i = 0; i <= n; i++) {
+    const f = i / n;
+    const A = Math.sin((1 - f) * d) / Math.sin(d), B = Math.sin(f * d) / Math.sin(d);
+    const x = A * Math.cos(la1) * Math.cos(lo1) + B * Math.cos(la2) * Math.cos(lo2);
+    const y = A * Math.cos(la1) * Math.sin(lo1) + B * Math.cos(la2) * Math.sin(lo2);
+    const z = A * Math.sin(la1) + B * Math.sin(la2);
+    let lon = toD(Math.atan2(y, x));
+    const lat = toD(Math.atan2(z, Math.sqrt(x * x + y * y)));
+    // 日付変更線をまたぐ時に経度を連続化（TripsLayerが横一直線になるのを防ぐ）
+    if (prev !== null) { while (lon - prev > 180) lon -= 360; while (lon - prev < -180) lon += 360; }
+    prev = lon;
+    pts.push([lon, lat]);
+  }
+  return pts;
+}
+
+// 日本→各国へ「光が流れる」TripsLayer（位相をずらした2本で流れを連続させる）
+function tripsLayers() {
+  const mk = (phase, key) => new deck.TripsLayer({
+    id: "trips-" + key,
+    data: tripsData,
+    getPath: d => d.path,
+    getTimestamps: d => d.ts,
+    getColor: d => { const c = STATUS[d.status].c; return [c[0], c[1], c[2]]; },
+    currentTime: (animTime + phase) % TRIP_LEN,
+    trailLength: TRAIL,
+    fadeTrail: true,
+    widthMinPixels: 2.6,
+    capRounded: true,
+    jointRounded: true,
+    opacity: 0.95,
+  });
+  return [mk(0, "a"), mk(TRIP_LEN / 2, "b")];
+}
+
+function animate() {
+  animTime = (animTime + SPEED) % TRIP_LEN;
+  deckgl.setProps({ layers: buildLayers().concat(tripsLayers()) });
+  requestAnimationFrame(animate);
+}
+
+function buildLayers() {
+  const GeoJsonLayer = deck.GeoJsonLayer, ArcLayer = deck.ArcLayer;
+  const countries = new GeoJsonLayer({
+    id: "countries",
+    data: geo,
+    pickable: true,
+    stroked: true,
+    filled: true,
+    getFillColor: f => {
+      const s = statusOf(f.id); const c = STATUS[s].c;
+      const a = f.id === selectedId ? 210 : (s === "possible" ? 30 : 150);
+      return [c[0], c[1], c[2], a];
+    },
+    getLineColor: f => f.id === selectedId ? [255,255,255,255] : [148,163,184,90],
+    getLineWidth: f => f.id === selectedId ? 2.2 : 0.5,
+    lineWidthUnits: "pixels",
+    updateTriggers: { getFillColor: selectedId, getLineColor: selectedId, getLineWidth: selectedId },
+    onClick: info => info.object && select(info.object.id),
+  });
+
+  const origin = routesData.origin;
+  const arcs = new ArcLayer({
+    id: "arcs",
+    data: routesData.routes,
+    greatCircle: true,
+    getSourcePosition: () => [origin.lng, origin.lat],
+    getTargetPosition: d => [d.lng, d.lat],
+    getSourceColor: [125, 211, 252, 180],
+    getTargetColor: d => { const c = STATUS[statusOf(d.to)].c; return [c[0], c[1], c[2], 230]; },
+    getWidth: d => statusOf(d.to) === "possible" ? 2 : 2.6,
+    getHeight: 0.5,
+    pickable: true,
+  });
+
+  return [countries, arcs];
+}
+
+function tariffHTML(id) {
+  const t = tariffData && tariffData.countries && tariffData.countries[id];
+  if (!t) return "<div class='tsec'><div class='tsec-h'>関税・税（日本から発送時）</div>" +
+    "<div class='tnote'>この国はまだ未登録です。</div></div>";
+  const pct = v => (v === null || v === undefined || v === "") ? "—" : (typeof v === "number" ? v + "%" : v);
+  const used = t.used_restricted
+    ? "<span style='color:#fca5a5;font-weight:600'>⚠ 中古品の輸入制限・禁止あり</span>"
+    : "<span style='color:#5eead4'>可</span>";
+  return "<div class='tsec'><div class='tsec-h'>関税・税（日本から発送時の目安）</div><table>" +
+    "<tr><td class='k'>カメラ関税 (HS9006)</td><td class='v'>" + pct(t.duty_camera) + "</td></tr>" +
+    "<tr><td class='k'>時計関税 (HS9101/02)</td><td class='v'>" + pct(t.duty_watch) + "</td></tr>" +
+    "<tr><td class='k'>VAT / GST</td><td class='v'>" + pct(t.vat_gst) + "</td></tr>" +
+    "<tr><td class='k'>免税枠 (de minimis)</td><td class='v'>" + (t.de_minimis || "—") + "</td></tr>" +
+    "<tr><td class='k'>中古品</td><td class='v'>" + used + "</td></tr></table>" +
+    (t.note ? "<div class='tnote'>" + t.note + "</div>" : "") + "</div>";
+}
+
+function select(id) {
+  selectedId = id;
+  const f = featById[id];
+  if (!f) return;
+  const e = statusData.countries[id];
+  const s = statusOf(id);
+  $("d-name").textContent = jname(f);
+  $("d-iso").textContent = f.properties.name + " · " + id;
+  const badge = $("d-badge");
+  badge.textContent = STATUS[s].label + (e && e.reason ? "（" + e.reason + "）" : "");
+  const c = STATUS[s].c;
+  badge.style.background = "rgba(" + c.join(",") + ",0.18)";
+  badge.style.color = "rgb(" + c.map(v => Math.min(255, v+40)).join(",") + ")";
+  const tbl = $("d-table");
+  if (e && e.carriers) {
+    tbl.innerHTML = Object.keys(CARRIER_LABEL).map(k =>
+      "<tr><td class='k'>" + CARRIER_LABEL[k] + "</td><td class='v'>" + (e.carriers[k] || "—") + "</td></tr>").join("");
+  } else {
+    tbl.innerHTML = "<tr><td class='k'>状況</td><td class='v'>特記なし（発送可能）</td></tr>";
+  }
+  $("d-tariff").innerHTML = tariffHTML(id);
+  $("detail").classList.add("show");
+
+  const [minX,minY,maxX,maxY] = bbox(f);
+  const span = Math.max(maxX-minX, maxY-minY, 1);
+  const zoom = Math.max(1.2, Math.min(5, Math.log2(360/span)));
+  deckgl.setProps({ initialViewState: { longitude:(minX+maxX)/2, latitude:(minY+maxY)/2, zoom, transitionDuration:800 } });
+}
+
+function doSearch() {
+  const q = $("search").value.trim().toLowerCase();
+  if (!q) return;
+  const hit = geo.features.find(f =>
+    f.properties.name.toLowerCase() === q || (jaNames[f.id]||"").toLowerCase() === q);
+  const loose = hit || geo.features.find(f =>
+    f.properties.name.toLowerCase().includes(q) || (jaNames[f.id]||"").includes(q));
+  if (loose) select(loose.id);
+  else $("search").style.borderColor = "#f87171";
+}
+
+function renderSuggest() {
+  const q = $("search").value.trim().toLowerCase();
+  const box = $("suggest");
+  if (!q) { box.classList.remove("show"); box.innerHTML = ""; return; }
+  const m = geo.features.filter(f =>
+    f.properties.name.toLowerCase().includes(q) || (jaNames[f.id]||"").toLowerCase().includes(q)).slice(0, 8);
+  if (!m.length) { box.classList.remove("show"); box.innerHTML = ""; return; }
+  box.innerHTML = m.map(f => {
+    const s = statusOf(f.id), c = STATUS[s].c;
+    const col = "rgb(" + c.map(v => Math.min(255, v + 40)).join(",") + ")";
+    return "<div class='sg' data-id='" + f.id + "'><span>" + jname(f) +
+      "<span class='en'>" + f.properties.name + "</span></span>" +
+      "<span style='color:" + col + ";font-size:10px'>●</span></div>";
+  }).join("");
+  box.classList.add("show");
+}
+
+function pick(id) {
+  $("suggest").classList.remove("show");
+  const f = featById[id];
+  if (f) $("search").value = jname(f);
+  select(id);
+}
+
+async function boot() {
+  const [g, st, rt, ja, tf] = await Promise.all([
+    fetch("data/countries.geo.json").then(r=>r.json()),
+    fetch("data/status.json").then(r=>r.json()),
+    fetch("data/routes.json").then(r=>r.json()),
+    fetch("data/names_ja.json").then(r=>r.json()),
+    fetch("data/tariffs.json").then(r=>r.json()).catch(()=>null),
+  ]);
+  geo = g; statusData = st; routesData = rt; jaNames = ja; tariffData = tf;
+  geo.features.forEach(f => featById[f.id] = f);
+
+  // 日本→各国の大圏経路を先に計算（アニメーション用）
+  const o = routesData.origin;
+  tripsData = routesData.routes.map(d => {
+    const path = gcPath([o.lng, o.lat], [d.lng, d.lat], TRIP_PTS);
+    const ts = path.map((_, i) => (i / (path.length - 1)) * TRIP_LEN);
+    return { path, ts, status: statusOf(d.to) };
+  });
+
+  // metrics
+  const vals = Object.values(statusData.countries);
+  $("m-stopped").textContent = vals.filter(v=>v.status==="stopped").length;
+  $("m-delay").textContent = vals.filter(v=>v.status==="delay").length;
+  $("m-possible").textContent = geo.features.length - vals.filter(v=>v.status!=="possible").length;
+
+  $("banner").textContent = "⚠ " + statusData.meta.note + "（更新: " + statusData.meta.updated + "）";
+
+  deckgl = new deck.DeckGL({
+    container: "map",
+    views: new deck.MapView({ repeat: true }),   // 世界地図を横にループ＝太平洋またぎもシームレス
+    initialViewState: { longitude: 60, latitude: 25, zoom: 1.5 },
+    controller: true,
+    layers: buildLayers(),
+    getTooltip: ({object}) => {
+      if (!object) return null;
+      if (object.properties) {
+        const s = statusOf(object.id); const e = statusData.countries[object.id];
+        return { html: "<b>" + jname(object) + "</b><br>" + STATUS[s].label + (e && e.reason ? " · " + e.reason : "") };
+      }
+      if (object.name) return { html: "ルート → <b>" + object.name + "</b>" };
+      return null;
+    },
+  });
+
+  $("searchbtn").onclick = doSearch;
+  $("search").addEventListener("input", () => { $("search").style.borderColor = ""; renderSuggest(); });
+  $("search").addEventListener("keydown", e => {
+    if (e.key === "Enter") { const first = $("suggest").querySelector(".sg"); if (first) pick(first.dataset.id); else doSearch(); }
+    else if (e.key === "Escape") $("suggest").classList.remove("show");
+  });
+  $("suggest").addEventListener("click", e => { const el = e.target.closest(".sg"); if (el) pick(el.dataset.id); });
+  document.addEventListener("click", e => { if (!$("searchwrap").contains(e.target)) $("suggest").classList.remove("show"); });
+  $("detail-close").onclick = () => { $("detail").classList.remove("show"); selectedId = null; };
+
+  animate();
+}
+
+boot();
+
+</script>
+</body>
+</html>

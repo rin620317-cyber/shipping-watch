@@ -1,0 +1,369 @@
+{
+  "meta": {
+    "updated": "2026-07-05",
+    "disclaimer": "参考値。正確なHSコード・貿易協定・時期・カメラ/時計の型番で変動します。出品・見積り前に各国税関やeBayの最新情報で必ず再確認してください。",
+    "source": "各国税関・政府公式（CBP/HMRC/EU/CBSA/ATO/IRAS等）およびeBay税ガイドを2026-07に調査"
+  },
+  "countries": {
+    "USA": {
+      "vat_gst": "0%（連邦VATなし・州売上税は輸入時非課税）",
+      "duty_camera": "0%",
+      "duty_watch": "従量+従価の複合（実効約5〜10%）要確認",
+      "de_minimis": "撤廃（$800免税は全世界停止・少額でも課税＋通関）",
+      "used_restricted": false,
+      "note": "2025年に$800デミニミス撤廃、全小包が課税対象に。カメラは基本0%だが時計は複雑。日本向け追加関税(reciprocal)が時期により変動→出荷時に要確認。"
+    },
+    "CAN": {
+      "vat_gst": "5%（連邦GST。州によりHST 13〜15%）",
+      "duty_camera": "0%",
+      "duty_watch": "5%",
+      "de_minimis": "CAD 20（≈¥2,100）日本発。CUSMAのCAD40/150は米・墨発のみ",
+      "used_restricted": false,
+      "note": "カメラ無税・時計5%。ほぼ全ての注文がCAD20超で課税。クーリエは別途通関手数料。"
+    },
+    "GBR": {
+      "vat_gst": "20%",
+      "duty_camera": "0%（デジタル。フィルム系一部3〜5%）",
+      "duty_watch": "約4.5%（少額・上限あり）",
+      "de_minimis": "£135（未満はeBayが販売時にVAT徴収）",
+      "used_restricted": false,
+      "note": "£135以下はeBayがVAT徴収し着払い無し。日英EPAの0%は日本原産証明が必要で中古再販は通常不可→MFN想定。"
+    },
+    "DEU": {
+      "vat_gst": "19%",
+      "duty_camera": "0〜4.2%（デジタル0%/ITA、フィルム系9006約4.2%）",
+      "duty_watch": "4.5%（1個 最小€0.30〜最大€0.80）",
+      "de_minimis": "€150関税免税は2026/7/1に廃止。VATは€0から課税",
+      "used_restricted": false,
+      "note": "EU共通ルール。2026/7/1以降 事実上 免税枠なし。日EU・EPAの0%は日本原産証明必要（中古再販は通常不可）。IOSS推奨。"
+    },
+    "FRA": {
+      "vat_gst": "20%",
+      "duty_camera": "0〜4.2%（要確認）",
+      "duty_watch": "4.5%（上限€0.80/個）",
+      "de_minimis": "€150関税免税は2026/7/1廃止。VATは€0から",
+      "used_restricted": false,
+      "note": "EU共通。DEUと同ルール（VAT率のみ差）。"
+    },
+    "ITA": {
+      "vat_gst": "22%",
+      "duty_camera": "0〜4.2%（要確認）",
+      "duty_watch": "4.5%（上限€0.80/個）",
+      "de_minimis": "€150関税免税は2026/7/1廃止。VATは€0から",
+      "used_restricted": false,
+      "note": "EU共通。5か国中VAT最高(22%)。"
+    },
+    "ESP": {
+      "vat_gst": "21%",
+      "duty_camera": "0〜4.2%（要確認）",
+      "duty_watch": "4.5%（上限€0.80/個）",
+      "de_minimis": "€150関税免税は2026/7/1廃止。VATは€0から",
+      "used_restricted": false,
+      "note": "EU共通ルール。"
+    },
+    "NLD": {
+      "vat_gst": "21%",
+      "duty_camera": "0〜4.2%（要確認）",
+      "duty_watch": "4.5%（上限€0.80/個）",
+      "de_minimis": "€150関税免税は2026/7/1廃止。VATは€0から",
+      "used_restricted": false,
+      "note": "EU共通。EUの主要玄関口(ロッテルダム/スキポール)。"
+    },
+    "SWE": {
+      "vat_gst": "25%",
+      "duty_camera": "0%（ITA）",
+      "duty_watch": "4.5%（上限€0.80/個）",
+      "de_minimis": "€150関税免税は2026/7/1廃止。VAT(25%)は全額課税",
+      "used_restricted": false,
+      "note": "EU共通・VAT最高水準25%。"
+    },
+    "BEL": {
+      "vat_gst": "21%",
+      "duty_camera": "0%（ITA）",
+      "duty_watch": "4.5%（上限€0.80/個）",
+      "de_minimis": "€150関税免税は2026/7/1廃止。VATは全額課税",
+      "used_restricted": false,
+      "note": "EU共通。SWEとの差はVAT率のみ。"
+    },
+    "CHE": {
+      "vat_gst": "8.1%（輸入VAT）",
+      "duty_camera": "0%",
+      "duty_watch": "0%",
+      "de_minimis": "税額CHF5未満は免除（≈品価CHF62/約¥12,700未満）",
+      "used_restricted": false,
+      "note": "産業品の関税撤廃済(2024〜)でカメラ・時計とも0%、VAT8.1%のみ。障壁が最も小さい仕向地の一つ。"
+    },
+    "SGP": {
+      "vat_gst": "9%（GST）",
+      "duty_camera": "0%",
+      "duty_watch": "0%",
+      "de_minimis": "SGD400（但しeBay/OVRで低額品も9%課税）",
+      "used_restricted": false,
+      "note": "自由港で関税0だがGST9%は必ずかかる。eBayが販売時に徴収。"
+    },
+    "HKG": {
+      "vat_gst": "0%（消費税なし・自由港）",
+      "duty_camera": "0%",
+      "duty_watch": "0%",
+      "de_minimis": "実質なし（一般物品に輸入税なし）",
+      "used_restricted": false,
+      "note": "税金ゼロで障壁が最小。課税は酒・タバコ等4品目のみ。"
+    },
+    "ARE": {
+      "vat_gst": "5%（VAT）",
+      "duty_camera": "0%（要確認）",
+      "duty_watch": "5%（要確認）",
+      "de_minimis": "AED300（≈¥12,000）CIF基準",
+      "used_restricted": false,
+      "note": "VATは関税込み額に5%。GCC共通関税は一般5%だがIT/電子は0%扱い多い。無線機能付きはTDRA認証の論点。"
+    },
+    "KOR": {
+      "vat_gst": "10%（VAT）",
+      "duty_camera": "0%",
+      "duty_watch": "約8%（要確認）",
+      "de_minimis": "USD150（米国産のみ200）送料込み基準",
+      "used_restricted": false,
+      "note": "カメラ無税だがVAT10%必須。Wi-Fi/BT機はKC/RRA認証、中古は評価額で追加審査になりやすい。"
+    },
+    "TWN": {
+      "vat_gst": "5%（営業税）",
+      "duty_camera": "0%",
+      "duty_watch": "0〜5%（要確認）",
+      "de_minimis": "TWD2,000（≈¥10,000）。半期6回まで免税",
+      "used_restricted": false,
+      "note": "少額でも同一荷受人が半期7回目以降は課税。反復発送に注意。"
+    },
+    "NZL": {
+      "vat_gst": "15%（GST）",
+      "duty_camera": "0%",
+      "duty_watch": "0%",
+      "de_minimis": "NZD1,000（≈¥90,000。未満はeBayがGST徴収）",
+      "used_restricted": false,
+      "note": "カメラ・時計とも無税。大半の注文はGST15%のみ(eBayが徴収)。中古の泥/有機物付着は検疫注意。"
+    },
+    "AUS": {
+      "vat_gst": "10%（GST）",
+      "duty_camera": "0%",
+      "duty_watch": "0%",
+      "de_minimis": "AUD1,000（≈¥100,000。未満はeBayがGST徴収）",
+      "used_restricted": false,
+      "note": "両カテゴリ無税。AUD1,000以下はeBayが販売時にGST10%徴収。荷姿1件あたりで判定。"
+    },
+    "BRA": {
+      "vat_gst": "統一VATなし（II+ICMS等。小包実効17〜92%）",
+      "duty_camera": "20%（II）",
+      "duty_watch": "20%（II）",
+      "de_minimis": "≤USD50はII免除+ICMS約17%（2026/5〜）。USD50超は60%II+17%",
+      "used_restricted": true,
+      "note": "⚠最重要: ブラジルは中古消費財の輸入が原則禁止(Portaria SECEX 249/2023)。中古カメラ・時計はここに該当し押収リスク。税率は新品向けで、中古禁止は解消しない。"
+    },
+    "MEX": {
+      "vat_gst": "16%（IVA）",
+      "duty_camera": "15%(MFN)／日本原産0%（要確認）",
+      "duty_watch": "0%（MFN撤廃済）",
+      "de_minimis": "クーリエはUSD1超で一律33.5%（日本はUSD50/117枠なし）",
+      "used_restricted": false,
+      "note": "中古カメラ・時計は個人宛は可（禁止は中古衣類）。ただしクーリエ経由の日本発はUSD1超で一律33.5%課税(米加のような少額枠なし)。着地コストを織り込んで価格設定を。NOM認証の論点あり。"
+    },
+    "CHN": {
+      "vat_gst": "13%（輸入VAT）。個人宛小包は行郵税で処理",
+      "duty_camera": "行郵税13%（デジタルカメラ区分）",
+      "duty_watch": "行郵税50%（高級時計区分・要確認）",
+      "de_minimis": "行郵税額CNY50以下は免税（税額ベース）",
+      "used_restricted": false,
+      "note": "個人宛はほぼ行郵税。高級判定で時計50%区分になりうる。中古カメラ・時計自体の禁止規定は確認されず。商業輸入なら別途MFN+13%VAT。"
+    },
+    "THA": {
+      "vat_gst": "7%（2026/9まで据置。本則10%）",
+      "duty_camera": "MFN要確認＋7%VAT",
+      "duty_watch": "MFN要確認＋7%VAT",
+      "de_minimis": "2026/1/1にTHB1,500少額免税を撤廃。1バーツから課税",
+      "used_restricted": false,
+      "note": "少額免税撤廃が最重要変更。少額でもVAT7%＋関税。中古カメラ・時計の禁止規定は確認されず。"
+    },
+    "MYS": {
+      "vat_gst": "SST（物品Sales Tax 10%。VAT制度ではない）",
+      "duty_camera": "MFN要確認＋SST10%",
+      "duty_watch": "MFN要確認＋SST10%",
+      "de_minimis": "RM500以下は関税免除。但し低額品にSST10%課税で実質免税なし",
+      "used_restricted": false,
+      "note": "de minimisは関税のみ免除、LVG課税10%が別途。中古カメラ・時計の一般的禁止は確認されず。"
+    },
+    "IDN": {
+      "vat_gst": "実効11%（奢侈品12%）",
+      "duty_camera": "MFN要確認＋VAT",
+      "duty_watch": "MFN要確認。高級時計は奢侈品税PPnBM対象の可能性",
+      "de_minimis": "USD3（FOB）以下は免税",
+      "used_restricted": true,
+      "note": "【重要】Permendag16/2025で輸入は原則『新品』。中古は貿易大臣の事前許可が必要で、中古電子機器の個人宛は制限対象と判断すべき。実務リスク高・要確認。中古衣類は明確に禁止。"
+    },
+    "PHL": {
+      "vat_gst": "12%",
+      "duty_camera": "MFN約6%要確認＋12%VAT",
+      "duty_watch": "MFN要確認＋12%VAT",
+      "de_minimis": "PHP10,000（FOB）以下は免除。同一受取人・同日は合算",
+      "used_restricted": false,
+      "note": "中古カメラ・時計の明確な禁止は確認されず（中古衣類は禁止）。電気・通信機器は規制品(要許可)カテゴリに含まれ得るため要確認。"
+    },
+    "VNM": {
+      "vat_gst": "10%（一部期間8%）",
+      "duty_camera": "中古は輸入禁止（MFN約20-25%は参考）",
+      "duty_watch": "中古は輸入禁止（MFN約15-30%は参考）",
+      "de_minimis": "VND100万（約USD40）・要確認",
+      "used_restricted": true,
+      "note": "【最重要】中古カメラ・中古時計は輸入禁止品目(Circular31/2015)。個人宛でも通関で差止・没収リスク大。"
+    },
+    "IND": {
+      "vat_gst": "IGST 18%",
+      "duty_camera": "BCD約10%要確認＋SWS＋IGST18%",
+      "duty_watch": "BCD20%(9102)＋各種＋IGST18%（実効40%超）",
+      "de_minimis": "事実上なし（商業は原則全額課税）",
+      "used_restricted": true,
+      "note": "【重要】中古品は原則Restricted(DGFT事前許可要)＋電子機器はBIS登録必須。個人宛中古の商業輸出は許可なしでは通関困難。"
+    },
+    "NOR": {
+      "vat_gst": "25%",
+      "duty_camera": "0%",
+      "duty_watch": "0%（要確認）",
+      "de_minimis": "VOEC:1品NOK3,000まで（販売時25%VAT徴収）。非登録はNOK350超で課税",
+      "used_restricted": false,
+      "note": "EU域外。VOEC制度でeBayがVAT25%を販売時徴収。カメラ・時計はほぼ無税。中古の輸入制限なし。"
+    },
+    "DNK": {
+      "vat_gst": "25%",
+      "duty_camera": "0%",
+      "duty_watch": "約4.5%以下（要確認）",
+      "de_minimis": "€150関税免税は2026/7/1廃止（€3定額へ）。VATは€0から課税",
+      "used_restricted": false,
+      "note": "EU。輸入VATは金額に関わらず全額課税(IOSSでeBay代行)。時計はTARICでサブ号要確認。"
+    },
+    "FIN": {
+      "vat_gst": "25.5%",
+      "duty_camera": "0%",
+      "duty_watch": "約4.5%以下（要確認）",
+      "de_minimis": "€150関税免税は2026/7/1廃止。VATは€0から",
+      "used_restricted": false,
+      "note": "EU。VAT25.5%と高水準。時計関税はTARIC要確認。"
+    },
+    "IRL": {
+      "vat_gst": "23%",
+      "duty_camera": "0〜4.2%",
+      "duty_watch": "4.5%（上限€0.80/個）",
+      "de_minimis": "€150関税免税は2026/7/1廃止・VATは€0から",
+      "used_restricted": false,
+      "note": "EU共通ルール。"
+    },
+    "AUT": {
+      "vat_gst": "20%",
+      "duty_camera": "0〜4.2%",
+      "duty_watch": "4.5%（上限€0.80/個）",
+      "de_minimis": "€150関税免税は2026/7/1廃止・VATは€0から",
+      "used_restricted": false,
+      "note": "EU共通ルール（5か国中VAT最低）。"
+    },
+    "POL": {
+      "vat_gst": "23%",
+      "duty_camera": "0〜4.2%",
+      "duty_watch": "4.5%（上限€0.80/個）",
+      "de_minimis": "€150関税免税は2026/7/1廃止・VATは€0から",
+      "used_restricted": false,
+      "note": "EU共通ルール。"
+    },
+    "PRT": {
+      "vat_gst": "23%",
+      "duty_camera": "0〜4.2%",
+      "duty_watch": "4.5%（上限€0.80/個）",
+      "de_minimis": "€150関税免税は2026/7/1廃止・VATは€0から",
+      "used_restricted": false,
+      "note": "EU共通ルール（本土。マデイラ/アゾレスは別）。"
+    },
+    "GRC": {
+      "vat_gst": "24%",
+      "duty_camera": "0〜4.2%",
+      "duty_watch": "4.5%（上限€0.80/個）",
+      "de_minimis": "€150関税免税は2026/7/1廃止・VATは€0から",
+      "used_restricted": false,
+      "note": "EU共通ルール（VAT最高24%）。"
+    },
+    "CHL": {
+      "vat_gst": "19%（IVA）",
+      "duty_camera": "6%（一律MFN。日智EPAで0%可・原産地証明要）",
+      "duty_watch": "6%（同上）",
+      "de_minimis": "US$500以下は関税免除だがIVA19%は初回から課税（2025/10〜）",
+      "used_restricted": false,
+      "note": "中古カメラ・時計は輸入可（禁止は中古車等）。US$500以下でもIVA19%は必須。プラットフォーム経由はIVA源泉徴収。"
+    },
+    "COL": {
+      "vat_gst": "19%（IVA）",
+      "duty_camera": "約5%要確認",
+      "duty_watch": "約15〜20%要確認（高級はさらに高率）",
+      "de_minimis": "US$200免税は米国発のみ。日本発は対象外で少額でも課税",
+      "used_restricted": false,
+      "note": "中古カメラ・時計は禁止対象外。日本発はUS$200免税を使えずIVA19%＋関税。時計は税率が高い。"
+    },
+    "RUS": {
+      "vat_gst": "20%",
+      "duty_camera": "EAEU共通関税・要確認",
+      "duty_watch": "EAEU共通関税・要確認",
+      "de_minimis": "2026年 €200→€100に引下げ。2027€50、2030撤廃予定",
+      "used_restricted": false,
+      "note": "中古品自体は一般に可だが物流が最大の障害：制裁下でDHL/FedEx/UPS停止中。実質EMS/航空郵便のみ。決済・受取・輸出管理リスクも要確認。"
+    },
+    "CZE": {
+      "vat_gst": "21%",
+      "duty_camera": "0%",
+      "duty_watch": "低率（自動巻4.5%/クオーツ3.7%等）要確認",
+      "de_minimis": "€150関税免税は2026/7/1廃止（€3定額）。VATは€0から",
+      "used_restricted": false,
+      "note": "EU共通ルール。"
+    },
+    "HUN": {
+      "vat_gst": "27%（EU最高）",
+      "duty_camera": "0%",
+      "duty_watch": "低率・要確認",
+      "de_minimis": "€150関税免税は2026/7/1廃止。VATは€0から",
+      "used_restricted": false,
+      "note": "EU共通ルール。VAT27%で総コスト高。"
+    },
+    "SAU": {
+      "vat_gst": "15%",
+      "duty_camera": "5%（GCC共通・要確認）",
+      "duty_watch": "5%（GCC共通・要確認）",
+      "de_minimis": "SAR1,000（約USD267）以下は関税免除だがVAT15%は課税",
+      "used_restricted": false,
+      "note": "中古カメラ・時計の禁止なし（中古衣類は禁止）。スパイカメラ/隠し撮り機器は禁止、無線機器はCST/SASO認証の論点。VATはCIF＋関税に課税。"
+    },
+    "ARG": {
+      "vat_gst": "21%（IVA）",
+      "duty_camera": "要確認（Mercosur AEC）",
+      "duty_watch": "要確認（Mercosur AEC）",
+      "de_minimis": "Courier:FOB US$400以下は関税免除だがIVA21%課税・年5回まで。郵便:US$50超は一律50%",
+      "used_restricted": true,
+      "note": "中古消費財は制限的（明示禁止は中古車/衣類だが、個人の中古カメラ・時計の合法輸入は断言できず要確認）。年5回制限・厳格な輸入/為替管理。"
+    },
+    "TUR": {
+      "vat_gst": "20%（KDV）",
+      "duty_camera": "0%（MFN/EU CCT）",
+      "duty_watch": "約2.7〜5%（MFN）",
+      "de_minimis": "2026/2/6に少額免税を撤廃。全品 標準通関＋20%VAT",
+      "used_restricted": true,
+      "note": "【重要】中古品はイズィン(事前許可)が必要で郵便/貨物の個人宛は実質不可。加えて2026/2に少額免税撤廃。日土EPA未発効でMFN適用。"
+    },
+    "ZAF": {
+      "vat_gst": "15%",
+      "duty_camera": "0%（要確認）",
+      "duty_watch": "要確認（贅沢品の従価物品税が加わる可能性）",
+      "de_minimis": "流動的（従来R500で一律20%課税→低額品にも15%VAT適用へ。実質免税縮小・要確認）",
+      "used_restricted": true,
+      "note": "【重要】中古・二手品は全てITAC輸入許可が必要（個人宛も対象、フォームIE463）。許可なしでは税関で留置/返送リスク大。カメラは無税だが時計は物品税の可能性。SACU共通関税。"
+    },
+    "ISR": {
+      "vat_gst": "18%（2025/1〜。CIF基準）",
+      "duty_camera": "ほぼ0%（要確認）",
+      "duty_watch": "要確認（貴金属ケースは購入税の可能性）",
+      "de_minimis": "US$150以下は免税、US$150〜500は関税免除+VAT18%のみ、US$500超は関税+VAT+購入税（2025末に$75→$150へ引上げ）",
+      "used_restricted": false,
+      "note": "中古カメラ・時計の輸入制限なし（価値と状態で課税）。日尼FTAなくMFN。大半は$150未満で免税、$150〜500はVAT18%のみ。関税率・時計の購入税はイスラエル税関(shaarolami)で要確認。"
+    }
+  }
+}
