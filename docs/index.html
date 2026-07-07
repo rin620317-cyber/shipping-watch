@@ -25,6 +25,10 @@
   #topbar { top:16px; left:16px; display:flex; flex-direction:column; gap:8px; width:320px; }
   .brand { font-size:13px; letter-spacing:.04em; color:var(--muted); }
   .brand b { color:var(--text); font-weight:600; }
+  .langtog { float:right; display:inline-flex; gap:2px; }
+  .langtog button { border:1px solid var(--line); background:#0f1728; color:var(--muted);
+    font-size:11px; padding:2px 9px; border-radius:6px; cursor:pointer; line-height:1.4; }
+  .langtog button.on { background:#38bdf8; color:#04283f; border-color:#38bdf8; font-weight:600; }
   #searchwrap { position:relative; }
   #search { width:100%; height:40px; padding:0 38px 0 14px; border-radius:10px;
     border:1px solid rgba(148,163,184,.35); background:#0f1728; color:#f1f5f9; font-size:15px; }
@@ -106,7 +110,9 @@
 <div id="map"></div>
 
 <div class="ui" id="topbar">
-  <div class="brand"><b>世界発送可否マップ</b> · shipping watch</div>
+  <div class="brand"><b id="brandname">世界発送可否マップ</b> · shipping watch
+    <span class="langtog"><button type="button" data-l="ja" class="on">日本語</button><button type="button" data-l="en">EN</button></span>
+  </div>
   <div id="searchwrap">
     <input id="search" placeholder="国名で検索（例: ドイツ / Germany）" autocomplete="off">
     <button id="searchbtn" title="検索" aria-label="検索">&#128269;</button>
@@ -115,9 +121,9 @@
 </div>
 
 <div class="ui" id="metrics">
-  <div class="metric stopped"><div class="n" id="m-stopped">0</div><div class="l">引受停止</div></div>
-  <div class="metric delay"><div class="n" id="m-delay">0</div><div class="l">遅延</div></div>
-  <div class="metric possible"><div class="n" id="m-possible">0</div><div class="l">可能</div></div>
+  <div class="metric stopped"><div class="n" id="m-stopped">0</div><div class="l" id="ml-stopped">引受停止</div></div>
+  <div class="metric delay"><div class="n" id="m-delay">0</div><div class="l" id="ml-delay">遅延</div></div>
+  <div class="metric possible"><div class="n" id="m-possible">0</div><div class="l" id="ml-possible">可能</div></div>
 </div>
 
 <div class="ui" id="legend">
@@ -143,6 +149,44 @@ const STATUS = { possible:{c:[45,212,191], label:"発送可能"}, delay:{c:[245,
 const CARRIER_LABEL = { jp_ems:"日本郵便 EMS/航空", fedex:"FedEx", dhl:"DHL", ups:"UPS", ebay:"eBay標準配送" };
 const ORIGIN_KEY = "JPN";
 
+// ===== 言語 (JA/EN) =====
+let lang = localStorage.getItem("sw_lang") || "ja";
+const T = {
+  ja: {
+    brand:"世界発送可否マップ", ph:"国名で検索（例: ドイツ / Germany）",
+    m_stopped:"引受停止", m_delay:"遅延", m_possible:"可能",
+    lg_possible:"発送可能", lg_delay:"遅延・条件付", lg_stopped:"引受停止（紛争・災害）", lg_route:"日本発の配送ルート",
+    st_possible:"発送可能", st_delay:"遅延・条件付", st_stopped:"引受停止",
+    c_jp_ems:"日本郵便 EMS/航空", c_fedex:"FedEx", c_dhl:"DHL", c_ups:"UPS", c_ebay:"eBay標準配送",
+    trf_h:"関税・税（日本から発送時の目安）", trf_unreg:"この国はまだ未登録です。",
+    trf_cam:"カメラ関税 (HS9006)", trf_wat:"時計関税 (HS9101/02)", trf_vat:"VAT / GST",
+    trf_dm:"免税枠 (de minimis)", trf_used:"中古品",
+    used_no:"可", used_yes:"⚠ 中古品の輸入制限・禁止あり",
+    st_label:"状況", stnote:"特記なし（発送可能）", route:"ルート → ",
+    banner:(g,u)=>"⚠ 日本郵便 公式データ＋FedEx/DHL/UPS停止を統合。参考値のため個別判断前に原典で再確認を推奨。<br><b>データ取得: "+g+" JST</b> ／ 日本郵便ページ記載: "+u+" 現在",
+  },
+  en: {
+    brand:"World Shipping Status Map", ph:"Search country (e.g. Germany / ドイツ)",
+    m_stopped:"Suspended", m_delay:"Delayed", m_possible:"Shippable",
+    lg_possible:"Shippable", lg_delay:"Delayed / conditional", lg_stopped:"Suspended (conflict/disaster)", lg_route:"Routes from Japan",
+    st_possible:"Shippable", st_delay:"Delayed / conditional", st_stopped:"Suspended",
+    c_jp_ems:"Japan Post EMS/Air", c_fedex:"FedEx", c_dhl:"DHL", c_ups:"UPS", c_ebay:"eBay standard",
+    trf_h:"Duty & tax (approx., from Japan)", trf_unreg:"Not registered yet.",
+    trf_cam:"Camera duty (HS9006)", trf_wat:"Watch duty (HS9101/02)", trf_vat:"VAT / GST",
+    trf_dm:"De minimis", trf_used:"Used goods",
+    used_no:"OK", used_yes:"⚠ Used-goods import restricted/banned",
+    st_label:"Status", stnote:"No issues (shippable)", route:"Route → ",
+    banner:(g,u)=>"⚠ Official Japan Post data + FedEx/DHL/UPS suspensions. Reference only — verify at source before shipping.<br><b>Fetched: "+g+" JST</b> / Japan Post page dated: "+u,
+  },
+};
+const t = k => (T[lang] && T[lang][k] !== undefined) ? T[lang][k] : T.ja[k];
+const stLabel = s => t("st_" + s);
+const carrierLabel = k => t("c_" + k);
+const CVAL_EN = { "停止":"Suspended", "制限":"Limited", "可":"OK", "要確認":"Check",
+  "一部・条件付":"Partial/cond.", "可（要確認）":"OK (check)", "不可":"No", "条件付":"Conditional" };
+const cval = v => (lang === "en" && CVAL_EN[v]) ? CVAL_EN[v] : (v || "—");
+const reasonText = e => e ? ((lang === "en" && e.reason_en) ? e.reason_en : (e.reason || "")) : "";
+
 let deckgl, geo, statusData, routesData, tariffData = null, jaNames = {}, featById = {}, selectedId = null;
 let tripsData = [], animTime = 0;
 const TRIP_LEN = 100, TRAIL = 30, SPEED = 0.55, TRIP_PTS = 64;
@@ -153,7 +197,7 @@ function statusOf(id) {
   const e = statusData.countries[id];
   return e ? e.status : statusData.default_status;
 }
-function jname(f) { return jaNames[f.id] || f.properties.name; }
+function jname(f) { return lang === "en" ? f.properties.name : (jaNames[f.id] || f.properties.name); }
 
 function bbox(f) {
   let minX=180, minY=90, maxX=-180, maxY=-90;
@@ -252,50 +296,82 @@ function buildLayers() {
 }
 
 function tariffHTML(id) {
-  const t = tariffData && tariffData.countries && tariffData.countries[id];
-  if (!t) return "<div class='tsec'><div class='tsec-h'>関税・税（日本から発送時）</div>" +
-    "<div class='tnote'>この国はまだ未登録です。</div></div>";
+  const x = tariffData && tariffData.countries && tariffData.countries[id];
+  if (!x) return "<div class='tsec'><div class='tsec-h'>" + t("trf_h") + "</div>" +
+    "<div class='tnote'>" + t("trf_unreg") + "</div></div>";
   const pct = v => (v === null || v === undefined || v === "") ? "—" : (typeof v === "number" ? v + "%" : v);
-  const used = t.used_restricted
-    ? "<span style='color:#fca5a5;font-weight:600'>⚠ 中古品の輸入制限・禁止あり</span>"
-    : "<span style='color:#5eead4'>可</span>";
-  return "<div class='tsec'><div class='tsec-h'>関税・税（日本から発送時の目安）</div><table>" +
-    "<tr><td class='k'>カメラ関税 (HS9006)</td><td class='v'>" + pct(t.duty_camera) + "</td></tr>" +
-    "<tr><td class='k'>時計関税 (HS9101/02)</td><td class='v'>" + pct(t.duty_watch) + "</td></tr>" +
-    "<tr><td class='k'>VAT / GST</td><td class='v'>" + pct(t.vat_gst) + "</td></tr>" +
-    "<tr><td class='k'>免税枠 (de minimis)</td><td class='v'>" + (t.de_minimis || "—") + "</td></tr>" +
-    "<tr><td class='k'>中古品</td><td class='v'>" + used + "</td></tr></table>" +
-    (t.note ? "<div class='tnote'>" + t.note + "</div>" : "") + "</div>";
+  const used = x.used_restricted
+    ? "<span style='color:#fca5a5;font-weight:600'>" + t("used_yes") + "</span>"
+    : "<span style='color:#5eead4'>" + t("used_no") + "</span>";
+  return "<div class='tsec'><div class='tsec-h'>" + t("trf_h") + "</div><table>" +
+    "<tr><td class='k'>" + t("trf_cam") + "</td><td class='v'>" + pct(x.duty_camera) + "</td></tr>" +
+    "<tr><td class='k'>" + t("trf_wat") + "</td><td class='v'>" + pct(x.duty_watch) + "</td></tr>" +
+    "<tr><td class='k'>" + t("trf_vat") + "</td><td class='v'>" + pct(x.vat_gst) + "</td></tr>" +
+    "<tr><td class='k'>" + t("trf_dm") + "</td><td class='v'>" + (x.de_minimis || "—") + "</td></tr>" +
+    "<tr><td class='k'>" + t("trf_used") + "</td><td class='v'>" + used + "</td></tr></table>" +
+    (x.note ? "<div class='tnote'>" + x.note + "</div>" : "") + "</div>";
 }
 
-function select(id) {
-  selectedId = id;
+function renderDetail(id) {
   const f = featById[id];
   if (!f) return;
   const e = statusData.countries[id];
   const s = statusOf(id);
   $("d-name").textContent = jname(f);
-  $("d-iso").textContent = f.properties.name + " · " + id;
+  // サブには「もう一方の言語名＋ISO」を出す
+  $("d-iso").textContent = lang === "en"
+    ? (jaNames[id] ? jaNames[id] + " · " + id : id)
+    : f.properties.name + " · " + id;
+  const br = lang === "en" ? [" (", ")"] : ["（", "）"];
   const badge = $("d-badge");
-  badge.textContent = STATUS[s].label + (e && e.reason ? "（" + e.reason + "）" : "");
+  badge.textContent = stLabel(s) + (e && e.reason ? br[0] + reasonText(e) + br[1] : "");
   const c = STATUS[s].c;
   badge.style.background = "rgba(" + c.join(",") + ",0.18)";
   badge.style.color = "rgb(" + c.map(v => Math.min(255, v+40)).join(",") + ")";
   const tbl = $("d-table");
   if (e && e.carriers) {
     tbl.innerHTML = Object.keys(CARRIER_LABEL).map(k =>
-      "<tr><td class='k'>" + CARRIER_LABEL[k] + "</td><td class='v'>" + (e.carriers[k] || "—") + "</td></tr>").join("");
+      "<tr><td class='k'>" + carrierLabel(k) + "</td><td class='v'>" + cval(e.carriers[k]) + "</td></tr>").join("");
   } else {
-    tbl.innerHTML = "<tr><td class='k'>状況</td><td class='v'>特記なし（発送可能）</td></tr>";
+    tbl.innerHTML = "<tr><td class='k'>" + t("st_label") + "</td><td class='v'>" + t("stnote") + "</td></tr>";
   }
   $("d-tariff").innerHTML = tariffHTML(id);
   $("detail").classList.add("show");
+}
 
+function select(id) {
+  selectedId = id;
+  const f = featById[id];
+  if (!f) return;
+  renderDetail(id);
   const [minX,minY,maxX,maxY] = bbox(f);
   const span = Math.max(maxX-minX, maxY-minY, 1);
   const zoom = Math.max(1.2, Math.min(5, Math.log2(360/span)));
   deckgl.setProps({ initialViewState: { longitude:(minX+maxX)/2, latitude:(minY+maxY)/2, zoom, transitionDuration:800 } });
 }
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  $("brandname").textContent = t("brand");
+  $("search").placeholder = t("ph");
+  $("ml-stopped").textContent = t("m_stopped");
+  $("ml-delay").textContent = t("m_delay");
+  $("ml-possible").textContent = t("m_possible");
+  $("legend").innerHTML =
+    "<div class='row'><span class='dot' style='background:#2dd4bf'></span>" + t("lg_possible") + "</div>" +
+    "<div class='row'><span class='dot' style='background:#f59e0b'></span>" + t("lg_delay") + "</div>" +
+    "<div class='row'><span class='dot' style='background:#ef4444'></span>" + t("lg_stopped") + "</div>" +
+    "<div class='row'><span class='dot' style='background:#38bdf8'></span>" + t("lg_route") + "</div>";
+  if (statusData && statusData.meta) {
+    const m = statusData.meta;
+    $("banner").innerHTML = t("banner")(m.generated_at || "—", m.updated);
+  }
+  document.querySelectorAll(".langtog button").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
+  if (selectedId && $("detail").classList.contains("show")) renderDetail(selectedId);
+  renderSuggest();
+}
+
+function setLang(l) { lang = l; localStorage.setItem("sw_lang", l); applyLang(); }
 
 function doSearch() {
   const q = $("search").value.trim().toLowerCase();
@@ -318,8 +394,9 @@ function renderSuggest() {
   box.innerHTML = m.map(f => {
     const s = statusOf(f.id), c = STATUS[s].c;
     const col = "rgb(" + c.map(v => Math.min(255, v + 40)).join(",") + ")";
+    const secondary = lang === "en" ? (jaNames[f.id] || "") : f.properties.name;
     return "<div class='sg' data-id='" + f.id + "'><span>" + jname(f) +
-      "<span class='en'>" + f.properties.name + "</span></span>" +
+      (secondary ? "<span class='en'>" + secondary + "</span>" : "") + "</span>" +
       "<span style='color:" + col + ";font-size:10px'>●</span></div>";
   }).join("");
   box.classList.add("show");
@@ -357,10 +434,6 @@ async function boot() {
   $("m-delay").textContent = vals.filter(v=>v.status==="delay").length;
   $("m-possible").textContent = geo.features.length - vals.filter(v=>v.status!=="possible").length;
 
-  const _m = statusData.meta;
-  $("banner").innerHTML = "⚠ " + _m.note +
-    "<br><b>データ取得: " + (_m.generated_at || "—") + " JST</b> ／ 日本郵便ページ記載: " + _m.updated + " 現在";
-
   deckgl = new deck.DeckGL({
     container: "map",
     views: new deck.MapView({ repeat: true }),   // 世界地図を横にループ＝太平洋またぎもシームレス
@@ -371,9 +444,9 @@ async function boot() {
       if (!object) return null;
       if (object.properties) {
         const s = statusOf(object.id); const e = statusData.countries[object.id];
-        return { html: "<b>" + jname(object) + "</b><br>" + STATUS[s].label + (e && e.reason ? " · " + e.reason : "") };
+        return { html: "<b>" + jname(object) + "</b><br>" + stLabel(s) + (e && e.reason ? " · " + reasonText(e) : "") };
       }
-      if (object.name) return { html: "ルート → <b>" + object.name + "</b>" };
+      if (object.name) return { html: t("route") + "<b>" + object.name + "</b>" };
       return null;
     },
   });
@@ -387,6 +460,8 @@ async function boot() {
   $("suggest").addEventListener("click", e => { const el = e.target.closest(".sg"); if (el) pick(el.dataset.id); });
   document.addEventListener("click", e => { if (!$("searchwrap").contains(e.target)) $("suggest").classList.remove("show"); });
   $("detail-close").onclick = () => { $("detail").classList.remove("show"); selectedId = null; };
+  document.querySelectorAll(".langtog button").forEach(b => b.onclick = () => setLang(b.dataset.l));
+  applyLang();   // 保存された言語を初期適用
 
   animate();
 }

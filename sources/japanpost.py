@@ -103,19 +103,25 @@ def fetch_live():
                     air_by_iso.setdefault(iso, []).append(sym)
                 if sym in ("×", "△"):
                     susp_by_iso.setdefault(iso, set()).add(
-                        f"{cat[:2]}{svc}{'一部' if sym == '△' else '停止'}")
+                        (cat[:2], svc, "一部" if sym == "△" else "停止"))
 
+    cat_en = {"通常": "Letter", "小包": "Parcel"}
+    svc_en = {"航空": "Air", "SAL": "SAL", "船便": "Sea"}
+    st_en = {"停止": "suspended", "一部": "partial"}
     countries = {}
     for iso, airs in air_by_iso.items():
         best = max((_AIR_RANK.get(a, 0) for a in airs), default=3)
         if best >= 3:
             continue  # possible → 記録しない
         status = "delay" if best == 2 else "stopped"
-        reason = "・".join(sorted(susp_by_iso.get(iso, set()))) or (
+        items = sorted(susp_by_iso.get(iso, set()))
+        reason = "・".join(f"{c}{s}{t}" for c, s, t in items) or (
             "航空 停止" if status == "stopped" else "一部条件付")
+        reason_en = ", ".join(f"{cat_en.get(c, c)} {svc_en.get(s, s)} {st_en.get(t, t)}" for c, s, t in items) or (
+            "Air suspended" if status == "stopped" else "Partial / conditional")
         car = _carriers_dict()
         car["jp_ems"] = "停止" if status == "stopped" else "一部・条件付"
-        countries[iso] = {"status": status, "reason": reason, "carriers": car}
+        countries[iso] = {"status": status, "reason": reason, "reason_en": reason_en, "carriers": car}
     return countries, updated
 
 
@@ -130,11 +136,12 @@ def merge_carriers(countries):
         for iso in info.get("suspended", []):
             e = countries.setdefault(iso, {
                 "status": "delay", "reason": "クーリエ(FedEx/DHL/UPS)停止",
+                "reason_en": "Courier (FedEx/DHL/UPS) suspended",
                 "carriers": {**_carriers_dict(), "jp_ems": "可（要確認）"}})
             e["carriers"][name] = "停止"
         for iso in info.get("limited", []):
             e = countries.setdefault(iso, {
-                "status": "delay", "reason": "クーリエ 制限",
+                "status": "delay", "reason": "クーリエ 制限", "reason_en": "Courier limited",
                 "carriers": {**_carriers_dict(), "jp_ems": "可（要確認）"}})
             e["carriers"][name] = "制限"
 
@@ -177,8 +184,9 @@ def build():
         return False
 
 
-def _st(status, reason, ems):
-    return {"status": status, "reason": reason, "carriers": {**_carriers_dict(), "jp_ems": ems}}
+def _st(status, reason, ems, reason_en=""):
+    return {"status": status, "reason": reason, "reason_en": reason_en,
+            "carriers": {**_carriers_dict(), "jp_ems": ems}}
 
 
 _FALLBACK = {
