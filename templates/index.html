@@ -299,17 +299,19 @@ function tariffHTML(id) {
   const x = tariffData && tariffData.countries && tariffData.countries[id];
   if (!x) return "<div class='tsec'><div class='tsec-h'>" + t("trf_h") + "</div>" +
     "<div class='tnote'>" + t("trf_unreg") + "</div></div>";
+  const g = k => (lang === "en" && x[k + "_en"]) ? x[k + "_en"] : x[k];
   const pct = v => (v === null || v === undefined || v === "") ? "—" : (typeof v === "number" ? v + "%" : v);
+  const note = (lang === "en" && x.note_en) ? x.note_en : x.note;
   const used = x.used_restricted
     ? "<span style='color:#fca5a5;font-weight:600'>" + t("used_yes") + "</span>"
     : "<span style='color:#5eead4'>" + t("used_no") + "</span>";
   return "<div class='tsec'><div class='tsec-h'>" + t("trf_h") + "</div><table>" +
-    "<tr><td class='k'>" + t("trf_cam") + "</td><td class='v'>" + pct(x.duty_camera) + "</td></tr>" +
-    "<tr><td class='k'>" + t("trf_wat") + "</td><td class='v'>" + pct(x.duty_watch) + "</td></tr>" +
-    "<tr><td class='k'>" + t("trf_vat") + "</td><td class='v'>" + pct(x.vat_gst) + "</td></tr>" +
-    "<tr><td class='k'>" + t("trf_dm") + "</td><td class='v'>" + (x.de_minimis || "—") + "</td></tr>" +
+    "<tr><td class='k'>" + t("trf_cam") + "</td><td class='v'>" + pct(g("duty_camera")) + "</td></tr>" +
+    "<tr><td class='k'>" + t("trf_wat") + "</td><td class='v'>" + pct(g("duty_watch")) + "</td></tr>" +
+    "<tr><td class='k'>" + t("trf_vat") + "</td><td class='v'>" + pct(g("vat_gst")) + "</td></tr>" +
+    "<tr><td class='k'>" + t("trf_dm") + "</td><td class='v'>" + (g("de_minimis") || "—") + "</td></tr>" +
     "<tr><td class='k'>" + t("trf_used") + "</td><td class='v'>" + used + "</td></tr></table>" +
-    (x.note ? "<div class='tnote'>" + x.note + "</div>" : "") + "</div>";
+    (note ? "<div class='tnote'>" + note + "</div>" : "") + "</div>";
 }
 
 function renderDetail(id) {
